@@ -1,0 +1,56 @@
+{
+  "name": "sandcastle-platinum",
+  "version": "0.1.0",
+  "description": "Platinum sandbox provider for Sandcastle: each agent run in its own Cloud Hypervisor microVM.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kortix-ai/sandcastle-platinum.git"
+  },
+  "homepage": "https://github.com/kortix-ai/sandcastle-platinum#readme",
+  "keywords": [
+    "sandcastle",
+    "sandbox",
+    "microvm",
+    "platinum",
+    "cloud-hypervisor",
+    "agents"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p .",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "proof": "tsx examples/live-proof.ts",
+    "prepublishOnly": "npm run build && npm run typecheck && npm test"
+  },
+  "peerDependencies": {
+    "@ai-hero/sandcastle": ">=0.20.0 <1.0.0"
+  },
+  "dependencies": {
+    "@platinum-dev/sdk": "^0.13.7"
+  },
+  "devDependencies": {
+    "@ai-hero/sandcastle": "0.20.0",
+    "@types/node": "22.19.1",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}
