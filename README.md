@@ -90,7 +90,7 @@ The scripted agent reads the prompt on stdin, prints lines with two 1 s sleeps b
 | `copyFileOut` of an 8 MiB file (SHA-256 checked) | 515 to 712 ms | 190 to 584 ms |
 | `close()` | 45 to 61 ms | 51 to 71 ms |
 
-The Node 22 + git image took 43.8 s to build on first use; later creates hit the cache. Streamed lines arrived while the command ran: for `echo` lines 500 ms apart, they arrived 359 to 604 ms apart.
+The Node 22 + git image took 43.8 s to build on first use; later creates hit the cache. The image in [Use](#use) (Node 22, git and Claude Code) took 100 s to build; once cached, `createSandbox()` with it, from a GitHub install of this package, was ready in 4.6 s with git 2.39.5, Node 22.24.0, Claude Code 2.1.358 and `IS_SANDBOX=1` in the VM. Streamed lines arrived while the command ran: for `echo` lines 500 ms apart, they arrived 359 to 604 ms apart.
 
 To run the proof yourself:
 
